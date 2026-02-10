@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Human Paraphraser Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora"></div>
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Humanized Writing Toolkit</p>
+        <h1>AI-to-Human Paraphraser</h1>
+        <p class="subhead">
+          Paste any AI-generated text and get a human-sounding rewrite with word-by-word alternatives.
+        </p>
+        <div class="hero-actions">
+          <button class="btn primary" id="paraphraseBtn">Paraphrase</button>
+          <button class="btn ghost" id="resetBtn">Reset</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-label">Quick Tips</div>
+        <div class="card-body">
+          <ul class="quick-list">
+            <li>Choose Safe for meaning-first output</li>
+            <li>Use Aggressive to replace almost every word</li>
+            <li>Download or copy in one click</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>Input</h2>
+        <p class="panel-subtitle">Add text and select your paraphrasing style.</p>
+
+        <label class="field">
+          <span>Your Text</span>
+          <textarea id="sourceText" rows="8" placeholder="Paste or type the text you want to paraphrase..."></textarea>
+        </label>
+
+        <div class="grid">
+          <label class="field">
+            <span>Mode</span>
+            <select id="mode">
+              <option value="safe">Safe (meaning-first)</option>
+              <option value="aggressive" selected>Aggressive (replace more words)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Tone</span>
+            <select id="tone">
+              <option value="neutral" selected>Neutral</option>
+              <option value="casual">Casual</option>
+              <option value="formal">Formal</option>
+              <option value="professional">Professional</option>
+              <option value="academic">Academic</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Protect</span>
+            <select id="protect">
+              <option value="names_numbers" selected>Names + Numbers</option>
+              <option value="numbers">Numbers only</option>
+              <option value="none">Nothing</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Output Length</span>
+            <select id="length">
+              <option value="same" selected>Similar length</option>
+              <option value="shorter">Shorter</option>
+              <option value="longer">Longer</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Humanization</span>
+            <select id="humanize">
+              <option value="balanced" selected>Balanced</option>
+              <option value="high">High (more natural rhythm)</option>
+              <option value="max">Max (most variation)</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Notes (optional)</span>
+          <input id="notes" type="text" placeholder="e.g., keep product names, avoid slang" />
+        </label>
+
+        <div class="grid">
+          <label class="field inline">
+            <span>Extra controls</span>
+            <div class="check-row">
+              <label><input type="checkbox" id="fillers" checked /> Natural connectors</label>
+              <label><input type="checkbox" id="preserveNegations" checked /> Preserve negations</label>
+              <label><input type="checkbox" id="preserveTerms" checked /> Preserve key terms</label>
+            </div>
+          </label>
+          <label class="field">
+            <span>Key Terms (comma-separated)</span>
+            <input id="terms" type="text" placeholder="e.g., API, onboarding, carbon dioxide" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel output">
+        <div class="output-head">
+          <h2>Paraphrased Output</h2>
+          <div class="output-actions">
+            <button class="btn ghost" id="copyBtn">Copy</button>
+            <button class="btn ghost" id="downloadBtn">Download</button>
+          </div>
+        </div>
+        <article id="paraphraseOutput" class="output-box">
+          <p class="placeholder">Your paraphrased text will appear here.</p>
+        </article>
+        <div class="score-row">
+          <div class="score-label">Human-likeness (local heuristic)</div>
+          <div id="humanScore" class="score-value">--</div>
+        </div>
+      </section>
+    </main>
+
+    <section class="panel">
+      <div class="output-head">
+        <h2>Word Alternatives</h2>
+        <div class="output-actions">
+          <button class="btn ghost" id="toggleAltBtn">Toggle View</button>
+        </div>
+      </div>
+      <div id="alternatives" class="alternatives">
+        <p class="placeholder">Alternatives for each word will appear here.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Best effort paraphrasing. Aggressive mode may alter meaning for function words.</p>
+      <p>© 2026 Bharanitharan N & Hemanth Karthikeyan P</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
